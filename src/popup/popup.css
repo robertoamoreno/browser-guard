@@ -1,0 +1,192 @@
+body {
+  width: 360px;
+  max-height: 620px;
+  min-height: 500px;
+  overflow-y: auto;
+}
+
+.popup-shell {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.topbar {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.topbar h1 {
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
+  margin: 3px 0 0;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 12px 10px;
+}
+
+.stat-value {
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.compact-panel {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.panel-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.panel h2 {
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.audio-panel .panel-header {
+  align-items: start;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+  margin: 4px 0 0;
+}
+
+.status-pill {
+  background: var(--teal-50);
+  border: 1px solid var(--teal-200);
+  border-radius: 999px;
+  color: var(--teal-900);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+}
+
+.status-pill.is-off {
+  background: var(--gray-100);
+  border-color: var(--gray-200);
+  color: var(--muted);
+}
+
+.field-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.button-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.range-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.range-field span {
+  align-items: center;
+  color: var(--ink);
+  display: flex;
+  font-size: 12px;
+  font-weight: 750;
+  justify-content: space-between;
+}
+
+.range-field output {
+  color: var(--muted);
+}
+
+.range-field input {
+  accent-color: var(--orange-600);
+  width: 100%;
+}
+
+.audible-tabs {
+  display: grid;
+  gap: 6px;
+}
+
+.audible-tab-button {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 36px;
+  overflow: hidden;
+  padding: 8px 10px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audible-tab-button:hover {
+  background: var(--teal-50);
+  border-color: var(--teal-200);
+}
+
+.full-width {
+  width: 100%;
+}
+
+.toast {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 0;
+  min-height: 18px;
+}

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Browser Guard Options</title>
+    <link rel="stylesheet" href="../shared/styles.css">
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="options-shell">
+      <header class="options-header">
+        <div>
+          <p class="eyebrow">Browser Guard</p>
+          <h1>Options</h1>
+        </div>
+        <button class="secondary-button" id="resetOptions" type="button">Reset</button>
+      </header>
+
+      <section class="settings-panel">
+        <h2>Duplicate Handling</h2>
+
+        <label class="switch-row">
+          <span>
+            <strong>Auto close duplicates</strong>
+            <small>Runs when a tab opens or finishes loading.</small>
+          </span>
+          <input id="autoDeduplicate" type="checkbox">
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>Focus existing tab</strong>
+            <small>Activates the original tab before closing the duplicate.</small>
+          </span>
+          <input id="focusExisting" type="checkbox">
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>Protect pinned tabs</strong>
+            <small>Keeps pinned tabs out of automatic closing.</small>
+          </span>
+          <input id="protectPinned" type="checkbox">
+        </label>
+
+        <div class="form-grid">
+          <label>
+            <span>Match</span>
+            <select id="duplicateMatch" class="select">
+              <option value="ignore-fragment">Ignore URL fragment</option>
+              <option value="exact">Exact URL</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Scope</span>
+            <select id="duplicateScope" class="select">
+              <option value="same-window">Same window</option>
+              <option value="all-windows">All windows</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="settings-panel">
+        <h2>Search Guard</h2>
+
+        <label class="switch-row">
+          <span>
+            <strong>Force Google Web results</strong>
+            <small>Changes regular Google searches and AI Mode search URLs to the Web results view.</small>
+          </span>
+          <input id="forceGoogleWebSearch" type="checkbox">
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>Hide Google AI blocks</strong>
+            <small>Removes common AI Overview and AI Mode blocks from Google results pages.</small>
+          </span>
+          <input id="hideGoogleAiBlocks" type="checkbox">
+        </label>
+
+        <div class="note-panel">
+          <strong>Native Chrome AI Mode</strong>
+          <p>Browser Guard replaces the new-tab page and cleans Google search results. Chrome's built-in omnibox AI button still requires a Chrome flag or enterprise policy.</p>
+          <div class="note-actions">
+            <button class="secondary-button" type="button" data-copy="chrome://flags/#ai-mode-omnibox-entry-point">Copy flag URL</button>
+            <button class="secondary-button" type="button" data-copy="chrome://policy">Copy policy URL</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-panel">
+        <h2>Dark Mode</h2>
+
+        <label class="switch-row">
+          <span>
+            <strong>Force dark mode</strong>
+            <small>Applies a Dark Reader-style filter to HTTP and HTTPS pages.</small>
+          </span>
+          <input id="darkModeEnabled" type="checkbox">
+        </label>
+
+        <div class="range-grid">
+          <label>
+            <span>Brightness <output id="darkModeBrightnessValue">95%</output></span>
+            <input id="darkModeBrightness" type="range" min="50" max="150" step="5">
+          </label>
+          <label>
+            <span>Contrast <output id="darkModeContrastValue">100%</output></span>
+            <input id="darkModeContrast" type="range" min="50" max="150" step="5">
+          </label>
+          <label>
+            <span>Sepia <output id="darkModeSepiaValue">0%</output></span>
+            <input id="darkModeSepia" type="range" min="0" max="80" step="5">
+          </label>
+        </div>
+
+        <label>
+          <span>Excluded sites</span>
+          <textarea id="darkModeExcludedSites" rows="3" spellcheck="false"></textarea>
+        </label>
+      </section>
+
+      <section class="settings-panel">
+        <h2>Focus Blocker</h2>
+
+        <label class="switch-row">
+          <span>
+            <strong>Enable blocker</strong>
+            <small>Blocks configured sites during your schedule or after the daily limit.</small>
+          </span>
+          <input id="focusEnabled" type="checkbox">
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>Block listed sites now</strong>
+            <small>Immediately blocks every configured site while the blocker is enabled.</small>
+          </span>
+          <input id="focusAlwaysBlock" type="checkbox">
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>Strict mode</strong>
+            <small>Removes the temporary bypass from blocked pages.</small>
+          </span>
+          <input id="focusStrictMode" type="checkbox">
+        </label>
+
+        <label class="switch-row">
+          <span>
+            <strong>Work-hours schedule</strong>
+            <small>Blocks configured sites during the selected days and hours.</small>
+          </span>
+          <input id="focusScheduleEnabled" type="checkbox">
+        </label>
+
+        <div class="form-grid">
+          <label>
+            <span>Start</span>
+            <input id="focusScheduleStart" class="text-input" type="time">
+          </label>
+          <label>
+            <span>End</span>
+            <input id="focusScheduleEnd" class="text-input" type="time">
+          </label>
+        </div>
+
+        <fieldset class="weekday-fieldset">
+          <legend>Work days</legend>
+          <div class="weekday-grid">
+            <label><input name="focusWorkDay" type="checkbox" value="1"> Mon</label>
+            <label><input name="focusWorkDay" type="checkbox" value="2"> Tue</label>
+            <label><input name="focusWorkDay" type="checkbox" value="3"> Wed</label>
+            <label><input name="focusWorkDay" type="checkbox" value="4"> Thu</label>
+            <label><input name="focusWorkDay" type="checkbox" value="5"> Fri</label>
+            <label><input name="focusWorkDay" type="checkbox" value="6"> Sat</label>
+            <label><input name="focusWorkDay" type="checkbox" value="0"> Sun</label>
+          </div>
+        </fieldset>
+
+        <label>
+          <span>Daily limit in minutes per site</span>
+          <input id="focusDailyLimitMinutes" class="text-input" type="number" min="0" max="1440" step="5">
+        </label>
+
+        <label>
+          <span>Blocked sites</span>
+          <textarea id="blockedSites" rows="5" spellcheck="false"></textarea>
+        </label>
+
+        <div class="note-panel">
+          <strong>Nuclear Option</strong>
+          <p id="nuclearStatus">Starts strict blocking for your configured sites and cannot be disabled from options until the timer ends.</p>
+          <div class="nuclear-actions">
+            <label>
+              <span>Minutes</span>
+              <input id="nuclearMinutes" class="text-input" type="number" min="5" max="480" step="5" value="25">
+            </label>
+            <button class="danger-button" id="startNuclear" type="button">Start Nuclear</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-panel">
+        <h2>Default Ordering</h2>
+
+        <label>
+          <span>Order</span>
+          <select id="defaultSortMode" class="select">
+            <option value="domain">Domain</option>
+            <option value="created">Date created</option>
+            <option value="title">Title</option>
+            <option value="url">URL</option>
+          </select>
+        </label>
+      </section>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

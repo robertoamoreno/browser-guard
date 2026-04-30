@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Browser Guard icon</title>
+  <rect width="128" height="128" rx="28" fill="#0f766e"/>
+  <path d="M32 30h64a10 10 0 0 1 10 10v48a10 10 0 0 1-10 10H32a10 10 0 0 1-10-10V40a10 10 0 0 1 10-10Z" fill="#f8fbfa"/>
+  <path d="M22 48h84" stroke="#96ddd1" stroke-width="8"/>
+  <circle cx="38" cy="39" r="4" fill="#ea580c"/>
+  <circle cx="52" cy="39" r="4" fill="#f59e0b"/>
+  <circle cx="66" cy="39" r="4" fill="#14b8a6"/>
+  <path d="M42 65h44" stroke="#134e4a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M42 82h28" stroke="#ea580c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M88 82h8" stroke="#134e4a" stroke-width="8" stroke-linecap="round"/>
+</svg>

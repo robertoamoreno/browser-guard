@@ -1,0 +1,223 @@
+body {
+  min-height: 100vh;
+}
+
+.options-shell {
+  margin: 0 auto;
+  max-width: 760px;
+  padding: 36px 20px;
+}
+
+.options-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.options-header h1 {
+  color: var(--ink);
+  font-size: 34px;
+  line-height: 1;
+  margin: 4px 0 0;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.settings-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 16px;
+  margin-bottom: 14px;
+  padding: 18px;
+}
+
+.settings-panel h2 {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.switch-row {
+  align-items: center;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.switch-row strong,
+label > span {
+  color: var(--ink);
+  display: block;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.switch-row small {
+  color: var(--muted);
+  display: block;
+  font-size: 13px;
+  line-height: 1.35;
+  margin-top: 3px;
+}
+
+.text-input,
+textarea {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  min-height: 44px;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+textarea {
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.range-grid {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.range-grid label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.range-grid span {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.range-grid output {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input[type="range"] {
+  accent-color: var(--teal-800);
+  min-width: 0;
+  width: 100%;
+}
+
+.weekday-fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 0;
+  padding: 12px;
+}
+
+.weekday-fieldset legend {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 750;
+  padding: 0 6px;
+}
+
+.weekday-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.weekday-grid label {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 6px;
+}
+
+.weekday-grid input {
+  height: 18px;
+  min-width: 18px;
+  width: 18px;
+}
+
+.note-panel {
+  background: var(--teal-50);
+  border: 1px solid var(--teal-200);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.note-panel strong {
+  color: var(--teal-900);
+  display: block;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.note-panel p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 5px 0 12px;
+}
+
+.note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nuclear-actions {
+  align-items: end;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(120px, 180px) auto;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 20px;
+}
+
+@media (max-width: 560px) {
+  .options-header,
+  .switch-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weekday-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nuclear-actions {
+    grid-template-columns: 1fr;
+  }
+}

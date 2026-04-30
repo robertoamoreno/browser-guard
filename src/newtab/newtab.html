@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Browser Guard</title>
+    <link rel="stylesheet" href="../shared/styles.css">
+    <link rel="stylesheet" href="newtab.css">
+  </head>
+  <body>
+    <main class="newtab-shell">
+      <header class="newtab-header">
+        <div>
+          <p class="eyebrow">Browser Guard</p>
+          <h1>Search</h1>
+        </div>
+        <nav class="top-menu" aria-label="Browser Guard actions">
+          <button class="secondary-button" id="dedupeTabs" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+            Dedupe
+          </button>
+          <button class="secondary-button" id="groupTabs" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            Group
+          </button>
+          <button class="secondary-button" id="mergeWindows" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="8" height="7" rx="1"></rect>
+              <rect x="13" y="12" width="8" height="7" rx="1"></rect>
+              <path d="M7 16h6"></path>
+              <path d="m10 13 3 3-3 3"></path>
+            </svg>
+            Merge
+          </button>
+          <button class="secondary-button" id="openOptions" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z"></path>
+              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.3a2 2 0 1 1-4 0V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1A2 2 0 1 1 4.2 17l.1-.1A1.7 1.7 0 0 0 4.6 15 1.7 1.7 0 0 0 3 14H2.7a2 2 0 1 1 0-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7A2 2 0 1 1 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3V2.7a2 2 0 1 1 4 0V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 1 1 19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.3a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1Z"></path>
+            </svg>
+            Options
+          </button>
+        </nav>
+      </header>
+
+      <section class="search-panel">
+        <form id="searchForm" class="search-form">
+          <label class="sr-only" for="searchInput">Search or enter a URL</label>
+          <input id="searchInput" autocomplete="off" spellcheck="false" type="search" placeholder="Search the web or enter a URL">
+          <button class="primary-button" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            Search
+          </button>
+        </form>
+        <div class="search-meta">
+          <span class="status-pill" id="searchMode">Web results</span>
+          <span id="searchHint">Google Web search is active.</span>
+        </div>
+      </section>
+
+      <section class="dashboard-row" aria-label="Browser summary">
+        <div class="metric">
+          <span id="totalTabs">--</span>
+          <strong>Open tabs</strong>
+        </div>
+        <div class="metric">
+          <span id="duplicateTabs">--</span>
+          <strong>Duplicates</strong>
+        </div>
+        <button class="secondary-button" id="organizeTabs" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16"></path>
+            <path d="M7 12h13"></path>
+            <path d="M10 18h10"></path>
+          </svg>
+          Organize tabs
+        </button>
+      </section>
+
+      <section class="tabs-panel" aria-label="Open tabs">
+        <div class="section-header">
+          <h2>Open tabs</h2>
+          <span id="tabListSummary">Checking tabs...</span>
+        </div>
+        <div class="tab-list" id="tabList"></div>
+      </section>
+
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="newtab.js"></script>
+  </body>
+</html>

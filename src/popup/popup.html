@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Browser Guard</title>
+    <link rel="stylesheet" href="../shared/styles.css">
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Browser Guard</p>
+          <h1>Control</h1>
+        </div>
+        <button class="icon-button" id="openOptions" type="button" aria-label="Open options" title="Options">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z"></path>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.3a2 2 0 1 1-4 0V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1A2 2 0 1 1 4.2 17l.1-.1A1.7 1.7 0 0 0 4.6 15 1.7 1.7 0 0 0 3 14H2.7a2 2 0 1 1 0-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7A2 2 0 1 1 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3V2.7a2 2 0 1 1 4 0V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 1 1 19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.3a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1Z"></path>
+          </svg>
+        </button>
+      </header>
+
+      <section class="stats-grid" aria-label="Tab stats">
+        <div class="stat">
+          <span class="stat-value" id="totalTabs">--</span>
+          <span class="stat-label">Open</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="duplicateTabs">--</span>
+          <span class="stat-label">Duplicates</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="domainCount">--</span>
+          <span class="stat-label">Domains</span>
+        </div>
+      </section>
+
+      <section class="panel audio-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Audio Boost</h2>
+            <p class="muted" id="audioSummary">Checking active tab...</p>
+          </div>
+          <span class="status-pill" id="audioStatus">Normal</span>
+        </div>
+
+        <label class="range-field">
+          <span>Volume <output id="audioVolumeValue">100%</output></span>
+          <input id="audioVolume" type="range" min="0" max="600" step="10">
+        </label>
+
+        <label class="range-field">
+          <span>Bass <output id="audioBassValue">0 dB</output></span>
+          <input id="audioBass" type="range" min="0" max="24" step="1">
+        </label>
+
+        <div class="button-grid">
+          <button class="primary-button" id="applyAudio" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+              <path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+            </svg>
+            Apply
+          </button>
+          <button class="secondary-button" id="resetAudio" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+              <path d="M3 3v6h6"></path>
+            </svg>
+            Reset
+          </button>
+        </div>
+
+        <div class="audible-tabs" id="audibleTabs" aria-label="Audible tabs"></div>
+      </section>
+
+      <section class="panel compact-panel">
+        <div>
+          <h2>Search Guard</h2>
+          <p class="muted" id="searchSummary">Checking search settings...</p>
+        </div>
+        <button class="secondary-button" id="openCleanSearch" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          Search
+        </button>
+      </section>
+
+      <section class="panel compact-panel">
+        <div>
+          <h2>Dark Mode</h2>
+          <p class="muted" id="darkSummary">Checking theme settings...</p>
+        </div>
+        <button class="secondary-button" id="toggleDarkMode" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 7.5A9 9 0 1 1 12 3Z"></path>
+          </svg>
+          <span id="darkToggleLabel">Toggle</span>
+        </button>
+      </section>
+
+      <section class="panel compact-panel">
+        <div>
+          <h2>Focus Blocker</h2>
+          <p class="muted" id="focusSummary">Checking focus settings...</p>
+        </div>
+        <button class="danger-button" id="startNuclear25" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2v4"></path>
+            <path d="m4.93 4.93 2.83 2.83"></path>
+            <path d="M2 12h4"></path>
+            <path d="m4.93 19.07 2.83-2.83"></path>
+            <path d="M12 18v4"></path>
+            <path d="m16.24 16.24 2.83 2.83"></path>
+            <path d="M18 12h4"></path>
+            <path d="m16.24 7.76 2.83-2.83"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          25 min
+        </button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Organize</h2>
+          <span class="status-pill" id="autoStatus">Auto on</span>
+        </div>
+
+        <label class="field-label" for="sortMode">Order</label>
+        <select id="sortMode" class="select">
+          <option value="domain">Domain</option>
+          <option value="created">Date created</option>
+          <option value="title">Title</option>
+          <option value="url">URL</option>
+        </select>
+
+        <div class="button-grid">
+          <button class="primary-button" id="organizeWindow" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16"></path>
+              <path d="M7 12h13"></path>
+              <path d="M10 18h10"></path>
+            </svg>
+            Window
+          </button>
+          <button class="secondary-button" id="organizeAll" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 6h13"></path>
+              <path d="M8 12h13"></path>
+              <path d="M8 18h13"></path>
+              <path d="M3 6h.01"></path>
+              <path d="M3 12h.01"></path>
+              <path d="M3 18h.01"></path>
+            </svg>
+            All
+          </button>
+        </div>
+
+        <button class="secondary-button full-width" id="groupDomains" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          Group matching domains
+        </button>
+
+        <button class="secondary-button full-width" id="mergeWindows" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="8" height="7" rx="1"></rect>
+            <rect x="13" y="12" width="8" height="7" rx="1"></rect>
+            <path d="M7 16h6"></path>
+            <path d="m10 13 3 3-3 3"></path>
+          </svg>
+          Merge all windows
+        </button>
+      </section>
+
+      <section class="panel compact-panel">
+        <div>
+          <h2>Duplicates</h2>
+          <p class="muted" id="duplicateSummary">Checking tabs...</p>
+        </div>
+        <button class="danger-button" id="dedupeNow" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+          Close
+        </button>
+      </section>
+
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

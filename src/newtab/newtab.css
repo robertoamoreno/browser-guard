@@ -1,0 +1,267 @@
+body {
+  min-height: 100vh;
+}
+
+.newtab-shell {
+  display: grid;
+  gap: 22px;
+  margin: 0 auto;
+  max-width: 880px;
+  padding: clamp(28px, 7vh, 72px) 22px;
+}
+
+.newtab-header {
+  align-items: start;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+}
+
+.newtab-header h1 {
+  color: var(--ink);
+  font-size: 64px;
+  line-height: 0.95;
+  margin: 6px 0 0;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.top-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: end;
+  max-width: 520px;
+}
+
+.top-menu .secondary-button {
+  min-height: 40px;
+  padding: 8px 10px;
+}
+
+.search-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.search-form {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.search-form input {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 17px;
+  min-height: 52px;
+  min-width: 0;
+  padding: 12px 14px;
+}
+
+.search-form .primary-button {
+  background: var(--orange-600);
+}
+
+.search-form .primary-button:hover {
+  background: var(--orange-700);
+}
+
+.search-meta {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 8px;
+}
+
+.dashboard-row {
+  align-items: stretch;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+}
+
+.metric {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+}
+
+.metric span {
+  color: var(--ink);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.metric strong {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tabs-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  max-height: min(430px, 46vh);
+  min-height: 0;
+  padding: 14px;
+}
+
+.section-header {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.section-header h2 {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.section-header span,
+.tab-list-empty {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.tab-list {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  max-height: min(340px, 36vh);
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-color: var(--teal-200) transparent;
+}
+
+.tab-list-item {
+  align-items: center;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  color: var(--ink);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 20px minmax(0, 1fr);
+  min-height: 52px;
+  min-width: 0;
+  padding: 9px 10px;
+  text-align: left;
+}
+
+.tab-list-item:hover,
+.tab-list-item.is-active {
+  background: var(--teal-50);
+  border-color: var(--teal-200);
+}
+
+.tab-favicon {
+  background-color: #ffffff;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  height: 20px;
+  width: 20px;
+}
+
+.tab-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.tab-text strong,
+.tab-text span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab-text strong {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 760;
+}
+
+.tab-text span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 20px;
+}
+
+.sr-only {
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@media (max-width: 640px) {
+  .newtab-header h1 {
+    font-size: 42px;
+  }
+
+  .newtab-header,
+  .top-menu {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .top-menu .secondary-button {
+    justify-content: start;
+    width: 100%;
+  }
+
+  .search-form,
+  .dashboard-row {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs-panel {
+    max-height: 48vh;
+  }
+
+  .tab-list {
+    grid-template-columns: 1fr;
+    max-height: 36vh;
+  }
+}

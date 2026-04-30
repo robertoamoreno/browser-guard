@@ -1,0 +1,9 @@
+.browser-guard-hidden-ai {
+  display: none !important;
+}
+
+html.browser-guard-hide-ai a[href*="udm=50"],
+html.browser-guard-hide-ai a[href*="/ai/"],
+html.browser-guard-hide-ai a[href*="gemini.google.com"] {
+  display: none !important;
+}

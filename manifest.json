@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Guard",
+  "description": "Keeps Chrome calmer with duplicate-tab cleanup, cleaner search, dark mode, audio boost, and focus blocking.",
+  "version": "0.4.0",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "32": "assets/icons/icon-32.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "permissions": ["activeTab", "alarms", "offscreen", "search", "scripting", "tabCapture", "tabs", "storage", "tabGroups"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Browser Guard",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "32": "assets/icons/icon-32.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
+    },
+    "default_popup": "src/popup/popup.html"
+  },
+  "chrome_url_overrides": {
+    "newtab": "src/newtab/newtab.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/darkmode/darkmode.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.google.com/search*"],
+      "css": ["src/search/search.css"],
+      "js": ["src/search/search.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "src/options/options.html"
+}
