@@ -177,7 +177,7 @@ async function navigateFromInput(rawValue) {
 
 async function renderTabList() {
   const tabs = await api.tabs.query({ currentWindow: true });
-  const sortedTabs = tabs
+  const sortedTabs = normalizeTabList(tabs)
     .filter((tab) => Number.isInteger(tab.id))
     .sort((a, b) => a.index - b.index);
 
@@ -289,6 +289,8 @@ function pluralize(value) {
 }
 
 function getTabDomain(tab) {
+  if (!tab || typeof tab !== "object") return "local";
+
   const url = tab.url || tab.pendingUrl || "";
 
   try {
@@ -310,4 +312,8 @@ function getTabDomain(tab) {
 function truncateText(value, maxLength) {
   const text = String(value || "");
   return text.length > maxLength ? `${text.slice(0, maxLength - 1)}...` : text;
+}
+
+function normalizeTabList(tabs) {
+  return Array.isArray(tabs) ? tabs.filter((tab) => tab && typeof tab === "object") : [];
 }

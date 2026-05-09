@@ -18,6 +18,14 @@ Browser Guard reads tab URLs and titles so it can detect duplicates, organize ta
 
 Browser Guard injects content scripts into HTTP and HTTPS pages for dark mode and Google result cleanup. These scripts run locally in the browser.
 
+Browser Guard can capture the active page as a full-page screenshot only after the user clicks Capture in the popup. Screenshots are assembled locally in the popup and saved through Chrome's downloads UI.
+
+Browser Guard can record a user-selected screen, window, or tab only after the user starts Screen Recorder and accepts Chrome's screen sharing prompt. Optional microphone audio is requested only when the microphone toggle is enabled. Recordings are assembled locally in the recorder window and saved through Chrome's downloads UI.
+
+Browser Guard can scan the active page for direct video or audio file URLs after the user clicks Scan in the popup or uses a detected in-page media overlay. Selected media downloads are handled by Chrome's downloads UI and are not sent to the extension author.
+
+On X/Twitter pages, Browser Guard locally reads page API responses in the browser page to extract only sanitized media IDs and direct MP4 variant URLs for visible download controls. Raw response payloads are not stored by Browser Guard or sent to the extension author.
+
 Browser Guard can capture active-tab audio only after the user applies audio boost from the popup. Captured audio is processed locally in an offscreen extension document and played back to the user. Audio is not recorded, stored, or transmitted.
 
 ## Network Use

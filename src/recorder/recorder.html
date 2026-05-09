@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Browser Guard Recorder</title>
+    <link rel="stylesheet" href="../shared/styles.css">
+    <link rel="stylesheet" href="recorder.css">
+  </head>
+  <body>
+    <main class="recorder-shell" id="recorderShell">
+      <header class="recorder-header">
+        <div>
+          <p class="eyebrow">Browser Guard</p>
+          <h1>Screen Recorder</h1>
+        </div>
+        <span class="status-pill is-off" id="statusPill">Ready</span>
+      </header>
+
+      <section class="recording-minibar" id="recordingToolbar" aria-label="Recording controls" hidden>
+        <div class="recording-live-copy">
+          <span class="recording-dot" aria-hidden="true"></span>
+          <strong id="miniRecordingStatus">Recording</strong>
+          <span id="miniRecordingTimer">00:00</span>
+        </div>
+        <div class="recording-mini-actions">
+          <button class="secondary-button mini-button" id="miniPauseRecording" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14"></path>
+              <path d="M16 5v14"></path>
+            </svg>
+            Pause
+          </button>
+          <button class="secondary-button mini-button" id="miniResumeRecording" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m8 5 11 7-11 7V5Z"></path>
+            </svg>
+            Resume
+          </button>
+          <button class="danger-button mini-button" id="miniStopRecording" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7" y="7" width="10" height="10" rx="1"></rect>
+            </svg>
+            Stop
+          </button>
+        </div>
+      </section>
+
+      <section class="recorder-grid">
+        <section class="panel control-panel" aria-label="Recorder controls">
+          <div class="panel-header">
+            <div>
+              <h2>Capture</h2>
+              <p class="muted" id="recorderStatus">Ready to record locally.</p>
+            </div>
+          </div>
+
+          <div class="timer-card">
+            <span id="recordingTimer">00:00</span>
+            <small id="recordingDetail">No recording yet</small>
+          </div>
+
+          <div class="button-grid">
+            <button class="primary-button" id="startRecording" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="6"></circle>
+              </svg>
+              Start
+            </button>
+            <button class="secondary-button" id="pauseRecording" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14"></path>
+                <path d="M16 5v14"></path>
+              </svg>
+              Pause
+            </button>
+            <button class="secondary-button" id="resumeRecording" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m8 5 11 7-11 7V5Z"></path>
+              </svg>
+              Resume
+            </button>
+            <button class="danger-button" id="stopRecording" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="7" width="10" height="10" rx="1"></rect>
+              </svg>
+              Stop
+            </button>
+          </div>
+
+          <div class="settings-stack">
+            <label class="switch-row">
+              <span>
+                <strong>System or tab audio</strong>
+                <small>Included when Chrome exposes an audio track.</small>
+              </span>
+              <input id="recordSystemAudio" type="checkbox" checked>
+            </label>
+
+            <label class="switch-row">
+              <span>
+                <strong>Microphone</strong>
+                <small>Mixes mic audio into the saved recording.</small>
+              </span>
+              <input id="recordMicrophone" type="checkbox">
+            </label>
+
+            <label class="switch-row">
+              <span>
+                <strong>Auto save</strong>
+                <small>Saves to Downloads when recording stops.</small>
+              </span>
+              <input id="autoSaveRecording" type="checkbox" checked>
+            </label>
+
+            <label class="quality-field">
+              <span>Quality</span>
+              <select id="recordingQuality" class="select">
+                <option value="balanced">Balanced</option>
+                <option value="high">High</option>
+                <option value="compact">Compact</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel preview-panel" aria-label="Recording preview">
+          <div class="panel-header">
+            <div>
+              <h2>Preview</h2>
+              <p class="muted" id="previewStatus">Waiting for capture.</p>
+            </div>
+          </div>
+
+          <div class="preview-frame">
+            <video id="previewVideo" playsinline muted></video>
+            <div class="preview-empty" id="previewEmpty">No video</div>
+          </div>
+
+          <div class="save-actions">
+            <button class="primary-button" id="saveRecording" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <path d="M7 10l5 5 5-5"></path>
+                <path d="M12 15V3"></path>
+              </svg>
+              Save
+            </button>
+            <button class="secondary-button" id="newRecording" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+                <path d="M3 3v6h6"></path>
+              </svg>
+              New
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="recorder.js"></script>
+  </body>
+</html>

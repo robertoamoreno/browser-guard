@@ -51,6 +51,20 @@ const DEFAULT_AUDIO_PROFILE = {
   volume: 100,
   bass: 0
 };
+const DIRECT_MEDIA_DOWNLOAD_EXTENSIONS = new Set([
+  ".mp4",
+  ".m4v",
+  ".mov",
+  ".webm",
+  ".ogv",
+  ".mp3",
+  ".m4a",
+  ".aac",
+  ".wav",
+  ".flac",
+  ".ogg",
+  ".oga"
+]);
 const duplicateTimers = new Map();
 let activeFocusSession = null;
 let creatingOffscreenAudioDocument = null;
@@ -152,6 +166,8 @@ async function handleMessage(message) {
       return { blockState: await getBlockPageState(message.url, message.site, message.reason) };
     case "request-focus-bypass":
       return { result: await createFocusBypass(message.site, message.returnUrl) };
+    case "download-media-url":
+      return { result: await downloadMediaUrl(message.media) };
     case "update-settings":
       return { settings: await updateSettings(message.settings) };
     case "reset-settings":
@@ -166,11 +182,12 @@ function ensureFocusAlarm() {
 }
 
 async function getState(windowId) {
-  const [settings, allTabs, activeTab] = await Promise.all([
+  const [settings, queriedTabs, activeTab] = await Promise.all([
     getSettings(),
     chrome.tabs.query({}),
     getActiveTabForWindow(windowId)
   ]);
+  const allTabs = normalizeTabList(queriedTabs);
   const currentWindowTabs = Number.isInteger(windowId)
     ? allTabs.filter((tab) => tab.windowId === windowId)
     : allTabs;
@@ -287,7 +304,7 @@ async function buildAudioState(activeTab, allTabs) {
   const activeProfile = await getAudioProfile(activeTab?.id);
 
   return {
-    activeTab: activeTab
+    activeTab: isTabRecord(activeTab)
       ? {
           id: activeTab.id,
           title: activeTab.title || getDomainKey(activeTab),
@@ -302,7 +319,7 @@ async function buildAudioState(activeTab, allTabs) {
 }
 
 async function getAudibleTabs(allTabs = []) {
-  const audibleTabs = allTabs.filter((tab) => tab.audible && isNormalTab(tab));
+  const audibleTabs = normalizeTabList(allTabs).filter((tab) => tab.audible && isNormalTab(tab));
   return audibleTabs.slice(0, 8).map((tab) => ({
     id: tab.id,
     windowId: tab.windowId,
@@ -763,7 +780,7 @@ async function blockTab(tabId, returnUrl, decision) {
 async function resumeUnblockedTabs() {
   const tabs = await chrome.tabs.query({});
 
-  for (const tab of tabs) {
+  for (const tab of normalizeTabList(tabs)) {
     if (!Number.isInteger(tab.id) || !isBrowserGuardBlockedUrl(tab.url)) continue;
 
     const returnUrl = getBlockedReturnUrl(tab.url);
@@ -944,7 +961,7 @@ async function syncDarkModeWithOpenTabs() {
   const tabs = await chrome.tabs.query({});
   const scriptFile = "src/darkmode/darkmode.js";
 
-  for (const tab of tabs) {
+  for (const tab of normalizeTabList(tabs)) {
     if (!Number.isInteger(tab.id) || !/^https?:\/\//i.test(tab.url || tab.pendingUrl || "")) continue;
 
     try {
@@ -966,7 +983,7 @@ async function seedOpenTabs() {
   const now = Date.now();
   let changed = false;
 
-  for (const tab of tabs) {
+  for (const tab of normalizeTabList(tabs)) {
     if (!Number.isInteger(tab.id)) continue;
 
     const key = String(tab.id);
@@ -1044,6 +1061,7 @@ async function closeIfDuplicate(tabId) {
     return;
   }
 
+  if (!isTabRecord(candidate)) return;
   if (settings.protectPinned && candidate.pinned) return;
 
   const candidateUrl = candidate.url || candidate.pendingUrl;
@@ -1052,7 +1070,7 @@ async function closeIfDuplicate(tabId) {
   if (!settings.autoDeduplicate && !isBrowserGuardNewTabUrl(candidateUrl)) return;
 
   const query = settings.duplicateScope === "same-window" ? { windowId: candidate.windowId } : {};
-  const tabs = await chrome.tabs.query(query);
+  const tabs = normalizeTabList(await chrome.tabs.query(query));
   const matches = tabs.filter((tab) => {
     if (tab.id === candidate.id) return false;
     return normalizeTabUrl(tab.url || tab.pendingUrl, settings.duplicateMatch) === duplicateKey;
@@ -1109,12 +1127,12 @@ async function organizeTabs({ scope = "current-window", windowId, sortMode, grou
   let scanned = 0;
 
   for (const window of windows) {
-    const tabs = await chrome.tabs.query({ windowId: window.id });
+    const tabs = normalizeTabList(await chrome.tabs.query({ windowId: window.id }));
     scanned += tabs.length;
     moved += await sortWindowTabs(tabs, selectedSortMode, createdAt);
 
     if (groupByDomain) {
-      const sortedTabs = await chrome.tabs.query({ windowId: window.id });
+      const sortedTabs = normalizeTabList(await chrome.tabs.query({ windowId: window.id }));
       const groupResult = await groupWindowTabsByDomain(sortedTabs);
       grouped += groupResult.grouped;
       moved += groupResult.moved;
@@ -1139,14 +1157,14 @@ async function mergeWindows(targetWindowId) {
     ? targetWindowId
     : (await chrome.windows.getLastFocused({ windowTypes: ["normal"] })).id;
   const targetWindow = windows.find((window) => window.id === resolvedTargetWindowId) || windows[0];
-  let targetPinnedIndex = (targetWindow.tabs || []).filter((tab) => tab.pinned).length;
+  let targetPinnedIndex = normalizeTabList(targetWindow.tabs).filter((tab) => tab.pinned).length;
   let movedTabs = 0;
   let mergedWindows = 0;
 
   for (const window of windows) {
     if (window.id === targetWindow.id) continue;
 
-    const sortedTabs = (window.tabs || [])
+    const sortedTabs = normalizeTabList(window.tabs)
       .filter((tab) => Number.isInteger(tab.id))
       .sort((a, b) => a.index - b.index);
     const pinnedTabIds = sortedTabs.filter((tab) => tab.pinned).map((tab) => tab.id);
@@ -1173,10 +1191,10 @@ async function mergeWindows(targetWindowId) {
 
 async function getTabsForScope(scope, windowId) {
   if (scope === "current-window") {
-    return chrome.tabs.query({ windowId: await resolveWindowId(windowId) });
+    return normalizeTabList(await chrome.tabs.query({ windowId: await resolveWindowId(windowId) }));
   }
 
-  return chrome.tabs.query({});
+  return normalizeTabList(await chrome.tabs.query({}));
 }
 
 async function getWindowsForScope(scope, windowId) {
@@ -1197,10 +1215,11 @@ async function resolveWindowId(windowId) {
 }
 
 async function sortWindowTabs(tabs, sortMode, createdAt) {
-  const pinnedTabs = tabs
+  const safeTabs = normalizeTabList(tabs);
+  const pinnedTabs = safeTabs
     .filter((tab) => tab.pinned)
     .sort((a, b) => a.index - b.index);
-  const sortableTabs = tabs
+  const sortableTabs = safeTabs
     .filter((tab) => !tab.pinned)
     .sort((a, b) => compareTabs(a, b, sortMode, createdAt));
 
@@ -1214,7 +1233,7 @@ async function sortWindowTabs(tabs, sortMode, createdAt) {
 }
 
 async function groupWindowTabsByDomain(tabs) {
-  const orderedTabs = [...tabs]
+  const orderedTabs = normalizeTabList(tabs)
     .filter((tab) => Number.isInteger(tab.id))
     .sort((a, b) => a.index - b.index);
   const pinnedCount = orderedTabs.filter((tab) => tab.pinned).length;
@@ -1277,10 +1296,11 @@ function haveSameOrder(currentIds, desiredIds) {
 }
 
 function buildStats(tabs, settings) {
-  const duplicateGroups = getDuplicateGroups(tabs, settings);
+  const safeTabs = normalizeTabList(tabs);
+  const duplicateGroups = getDuplicateGroups(safeTabs, settings);
   const domains = new Set();
 
-  for (const tab of tabs) {
+  for (const tab of safeTabs) {
     if (isNormalTab(tab)) {
       domains.add(getDomainKey(tab));
     }
@@ -1289,7 +1309,7 @@ function buildStats(tabs, settings) {
   const duplicateTabs = duplicateGroups.reduce((total, group) => total + group.tabs.length - 1, 0);
 
   return {
-    totalTabs: tabs.length,
+    totalTabs: safeTabs.length,
     domains: domains.size,
     duplicateGroups: duplicateGroups.length,
     duplicateTabs
@@ -1299,7 +1319,7 @@ function buildStats(tabs, settings) {
 function getDuplicateGroups(tabs, settings) {
   const grouped = new Map();
 
-  for (const tab of tabs) {
+  for (const tab of normalizeTabList(tabs)) {
     const key = normalizeTabUrl(tab.url || tab.pendingUrl, settings.duplicateMatch);
     if (!key) continue;
 
@@ -1330,6 +1350,8 @@ function chooseTabToKeep(tabs, settings, createdAt) {
 }
 
 function compareTabs(a, b, sortMode, createdAt) {
+  if (!isTabRecord(a) || !isTabRecord(b)) return 0;
+
   const aDomain = getDomainKey(a);
   const bDomain = getDomainKey(b);
 
@@ -1351,11 +1373,12 @@ function compareTabs(a, b, sortMode, createdAt) {
 }
 
 function getCreatedTime(tab, createdAt) {
+  if (!isTabRecord(tab)) return Number.MAX_SAFE_INTEGER;
   return createdAt[String(tab.id)] || tab.lastAccessed || Number.MAX_SAFE_INTEGER;
 }
 
 function compareByIndex(a, b) {
-  return a.index - b.index;
+  return Number(a?.index || 0) - Number(b?.index || 0);
 }
 
 function compareNumbers(a, b) {
@@ -1378,7 +1401,7 @@ function normalizeTabUrl(url, duplicateMatch) {
     if (!["http:", "https:"].includes(parsedUrl.protocol)) return null;
 
     parsedUrl.hostname = parsedUrl.hostname.toLowerCase();
-    if (duplicateMatch !== "exact") {
+    if (duplicateMatch !== "exact" && !shouldKeepFragmentForDuplicateMatch(parsedUrl)) {
       parsedUrl.hash = "";
     }
 
@@ -1386,6 +1409,96 @@ function normalizeTabUrl(url, duplicateMatch) {
   } catch {
     return null;
   }
+}
+
+function shouldKeepFragmentForDuplicateMatch(parsedUrl) {
+  const hash = parsedUrl.hash || "";
+  if (!hash || hash === "#") return false;
+
+  const hostname = stripWww(parsedUrl.hostname.toLowerCase());
+  const decodedHash = safeDecodeHash(hash.slice(1));
+
+  if (hostname.endsWith(".console.aws.amazon.com")) return true;
+  if (/^!?\//.test(decodedHash)) return true;
+  return /[?=&;:]/.test(decodedHash);
+}
+
+function safeDecodeHash(hash) {
+  try {
+    return decodeURIComponent(hash);
+  } catch {
+    return hash;
+  }
+}
+
+async function downloadMediaUrl(media = {}) {
+  const url = normalizeDirectMediaDownloadUrl(media.url);
+  if (!url) {
+    throw new Error("This media file is not downloadable by Browser Guard.");
+  }
+
+  const downloadId = await chrome.downloads.download({
+    url,
+    filename: buildMediaDownloadFilename(media, url),
+    conflictAction: "uniquify",
+    saveAs: true
+  });
+
+  return { downloadId };
+}
+
+function normalizeDirectMediaDownloadUrl(value) {
+  try {
+    const parsedUrl = new URL(value);
+    if (!["http:", "https:"].includes(parsedUrl.protocol)) return "";
+
+    const extension = getDownloadUrlExtension(parsedUrl);
+    if (!DIRECT_MEDIA_DOWNLOAD_EXTENSIONS.has(extension)) return "";
+
+    return parsedUrl.toString();
+  } catch {
+    return "";
+  }
+}
+
+function getDownloadUrlExtension(parsedUrl) {
+  const match = parsedUrl.pathname.toLowerCase().match(/\.[a-z0-9]{2,5}$/);
+  return match?.[0] || "";
+}
+
+function buildMediaDownloadFilename(media, url) {
+  const extension = getDownloadUrlExtension(new URL(url)) || media.extension || ".mp4";
+  const urlFileName = getDownloadUrlFileName(url);
+  const labelFileName = media.label ? `${media.label}${extension}` : "";
+  let fileName = urlFileName || labelFileName || `media${extension}`;
+
+  if (!fileName.toLowerCase().endsWith(extension)) {
+    fileName = `${fileName}${extension}`;
+  }
+
+  fileName = sanitizeDownloadPathSegment(fileName) || `media${extension}`;
+  if (fileName.length > 150) {
+    fileName = `${fileName.slice(0, 150 - extension.length)}${extension}`;
+  }
+
+  return `Browser Guard Media/${fileName}`;
+}
+
+function getDownloadUrlFileName(value) {
+  try {
+    const rawName = new URL(value).pathname.split("/").pop() || "";
+    return decodeURIComponent(rawName);
+  } catch {
+    return "";
+  }
+}
+
+function sanitizeDownloadPathSegment(value) {
+  return String(value || "")
+    .replace(/[\\/:*?"<>|]+/g, "-")
+    .replace(/\s+/g, " ")
+    .replace(/^\.+/, "")
+    .trim();
 }
 
 function isBrowserGuardNewTabUrl(url) {
@@ -1405,6 +1518,8 @@ function isBrowserGuardNewTabParsedUrl(parsedUrl) {
 }
 
 function getDomainKey(tab) {
+  if (!isTabRecord(tab)) return "local";
+
   const url = tab.url || tab.pendingUrl || "";
 
   try {
@@ -1433,8 +1548,18 @@ function stripWww(value = "") {
 }
 
 function isNormalTab(tab) {
+  if (!isTabRecord(tab)) return false;
+
   const url = tab.url || tab.pendingUrl || "";
-  return Boolean(tab && Number.isInteger(tab.id) && /^https?:\/\//i.test(url));
+  return Number.isInteger(tab.id) && /^https?:\/\//i.test(url);
+}
+
+function isTabRecord(tab) {
+  return Boolean(tab && typeof tab === "object");
+}
+
+function normalizeTabList(tabs) {
+  return Array.isArray(tabs) ? tabs.filter(isTabRecord) : [];
 }
 
 async function focusTab(tab) {

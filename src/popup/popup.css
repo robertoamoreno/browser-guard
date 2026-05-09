@@ -179,6 +179,61 @@ body {
   border-color: var(--teal-200);
 }
 
+.media-panel .panel-header {
+  align-items: start;
+  gap: 10px;
+}
+
+.media-results {
+  display: grid;
+  gap: 8px;
+}
+
+.media-item {
+  align-items: center;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 44px;
+  padding: 8px;
+}
+
+.media-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.media-copy strong,
+.media-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-copy strong {
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.media-copy small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.media-download-button {
+  min-height: 34px;
+  padding: 7px 9px;
+}
+
+.media-notice {
+  margin-top: 0;
+}
+
 .full-width {
   width: 100%;
 }

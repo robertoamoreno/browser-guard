@@ -1,7 +1,7 @@
 {
   "name": "browser-guard-extension",
-  "version": "0.4.0",
-  "description": "Chrome extension for tab organization, duplicate prevention, focus blocking, dark mode, and tab audio controls.",
+  "version": "0.7.2",
+  "description": "Chrome extension for tab cleanup, focus blocking, dark mode, web capture, local screen recording, direct media saving, and tab audio controls.",
   "author": "Roberto Moreno",
   "license": "MIT",
   "type": "module",

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Browser Guard",
-  "description": "Keeps Chrome calmer with duplicate-tab cleanup, cleaner search, dark mode, audio boost, and focus blocking.",
-  "version": "0.4.0",
+  "description": "Tab cleanup, clean search, web capture, local screen recording, dark mode, media saving, audio boost, and focus blocking for Chrome.",
+  "version": "0.7.2",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "assets/icons/icon-16.png",
@@ -10,7 +10,18 @@
     "48": "assets/icons/icon-48.png",
     "128": "assets/icons/icon-128.png"
   },
-  "permissions": ["activeTab", "alarms", "offscreen", "search", "scripting", "tabCapture", "tabs", "storage", "tabGroups"],
+  "permissions": [
+    "activeTab",
+    "alarms",
+    "downloads",
+    "offscreen",
+    "search",
+    "scripting",
+    "tabCapture",
+    "tabs",
+    "storage",
+    "tabGroups"
+  ],
   "host_permissions": ["http://*/*", "https://*/*"],
   "background": {
     "service_worker": "src/background.js"
@@ -35,10 +46,33 @@
       "run_at": "document_start"
     },
     {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["src/media/x-media-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["src/media/x-media-content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "css": ["src/media/media-overlay.css"],
+      "js": ["src/media/media-overlay.js"],
+      "run_at": "document_idle"
+    },
+    {
       "matches": ["https://www.google.com/search*"],
       "css": ["src/search/search.css"],
       "js": ["src/search/search.js"],
       "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/media/x-media-bridge.js"],
+      "matches": ["https://x.com/*", "https://twitter.com/*"]
     }
   ],
   "options_page": "src/options/options.html"
